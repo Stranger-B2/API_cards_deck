@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <script>
+        async function getAndShowMap() {
+            //const mapRequest = await fetch('https://zelda.fanapis.com/api/games?name=Spirit%20Track')
+            const mapRequest = await fetch('https://deckofcardsapi.com/api/deck/new/draw/?count=1')
+            
+            console.log("mapRequest :", await mapRequest)
+            const mapData = await mapRequest.json()
+            console.log("mapData :", await mapData)
+
+            document.getElementById('val').innerHTML = mapData.cards[0].value + " " + mapData.cards[0].suit
+            document.getElementById('img').src = mapData.cards[0].image
+        }
+        getAndShowMap()
+        </script>
+    <style>
+        button{
+            background-color: red;
+            width: 5%;
+            height: 50%;
+            margin: 0%;
+        }
+        .el{
+            background-color: purple;
+        }
+    </style>
+    <body>
+        <h1 id="val"></h1>
+        <button onclick="getAndShowMap()">new Card</button>
+        <img src="url" alt="alternatetext" id="img"></img>
+    </body>
+</html>

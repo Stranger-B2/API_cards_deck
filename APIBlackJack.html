@@ -6,6 +6,7 @@
         async function getDeck() {
             //const deckRequest = await fetch('https://zelda.fanapis.com/api/games?name=Spirit%20Track')
             const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/new/shuffle')
+            //const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/new/shuffle/?cards=AS,AD,Ah,AC')
             
             console.log("deckRequest :", await deckRequest)
             deckData = await deckRequest.json()
@@ -31,6 +32,61 @@
             li.appendChild(h2);
             li.appendChild(img);
         }
+        async function EmptyHand() {
+            const ul = document.getElementById("hand");
+            for(indice--;indice >= 0 ;indice--){
+                document.getElementById("li"+indice).remove();
+            }
+            indice =0;
+            HandScore()
+        }
+        async function HandScore() {
+            var aces = 0;
+            var score = 0;
+            for(var i = indice-1; i >=0; i--){
+                switch(document.getElementById("h2"+i).textContent[0]+document.getElementById("h2"+i).textContent[1]){
+                    case 'AC':
+                        aces += 1;
+                        break;
+                    case '2 ':
+                        score += 2;
+                        break;
+                    case '3 ':
+                        score += 3;
+                        break;
+                    case '4 ':
+                        score += 4;
+                        break;
+                    case '5 ':
+                        score += 5;
+                        break;
+                    case '6 ':
+                        score += 6;
+                        break;
+                    case '7 ':
+                        score += 7;
+                        break;
+                    case '8 ':
+                        score += 8;
+                        break;
+                    case '9 ':
+                        score += 9;
+                        break;
+                    default:
+                        score += 10;
+                        break;
+                }
+            }
+            for (;aces >0;aces--){
+                if((score +aces-1+11) >21){
+                    score += aces;
+                    aces = 0;
+                }else{
+                    score += 11;
+                }
+            }
+            document.getElementById('handValue').textContent = "Hand = " + score
+        }
         async function getCard(nameElem) { 
             document.getElementById("Button").disabled = true;
             if (deckData.remaining == 0)
@@ -45,6 +101,7 @@
             document.getElementById('h2' + indice).textContent = cardData.cards[0].value + " " + cardData.cards[0].suit
             document.getElementById('img' + indice).src = cardData.cards[0].image
             indice = indice+1
+            HandScore()
             document.getElementById("Button").disabled = false;    
         }
         getDeck()
@@ -62,7 +119,8 @@
     </style>
     <body>
         <button onclick="getCard('')" id="Button">new Card</button>
-        <h2> Hand </h2>
+        <button onclick="EmptyHand()" id="Button2">empty Hand</button>
+        <h2 id = "handValue"> Hand </h2>
         <ul id = "hand">
             <h1 id="val">Pich a card with the button</h1>
             <img src="url" alt="" id="img"></img>

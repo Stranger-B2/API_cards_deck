@@ -1,18 +1,38 @@
 <!DOCTYPE html>
 <html>
     <script>
-        async function getAndShowMap() {
-            //const mapRequest = await fetch('https://zelda.fanapis.com/api/games?name=Spirit%20Track')
-            const mapRequest = await fetch('https://deckofcardsapi.com/api/deck/new/draw/?count=1')
+        var deckData;
+        async function getDeck() {
+            //const deckRequest = await fetch('https://zelda.fanapis.com/api/games?name=Spirit%20Track')
+            const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/new/shuffle')
             
-            console.log("mapRequest :", await mapRequest)
-            const mapData = await mapRequest.json()
-            console.log("mapData :", await mapData)
-
-            document.getElementById('val').innerHTML = mapData.cards[0].value + " " + mapData.cards[0].suit
-            document.getElementById('img').src = mapData.cards[0].image
+            console.log("deckRequest :", await deckRequest)
+            deckData = await deckRequest.json()
+            console.log("deckData :", await deckData)
         }
-        getAndShowMap()
+        async function shuffleDeck() {
+            //const deckRequest = await fetch('https://zelda.fanapis.com/api/games?name=Spirit%20Track')
+            const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/shuffle')
+            
+            console.log("deckRequest :", await deckRequest)
+            deckData = await deckRequest.json()
+            console.log("deckData :", await deckData)
+        }
+        async function getCard() { 
+            document.getElementById("Button").disabled = true;
+            if (deckData.remaining == 0)
+                shuffleDeck();
+            const cardRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/draw/?count=1')
+            
+            console.log("cardRequest :", await cardRequest)
+            const cardData = await cardRequest.json()
+            console.log("cardData :", await cardData)
+
+            document.getElementById('val').innerHTML = cardData.cards[0].value + " " + cardData.cards[0].suit
+            document.getElementById('img').src = cardData.cards[0].image
+            document.getElementById("Button").disabled = false;    
+        }
+        getDeck()
         </script>
     <style>
         button{
@@ -26,8 +46,8 @@
         }
     </style>
     <body>
-        <h1 id="val"></h1>
-        <button onclick="getAndShowMap()">new Card</button>
-        <img src="url" alt="alternatetext" id="img"></img>
+        <h1 id="val">Pich a card with the button</h1>
+        <button onclick="getCard()" id="Button">new Card</button>
+        <img src="url" alt="" id="img"></img>
     </body>
 </html>

@@ -42,6 +42,13 @@
             }
             Score(nameElem)
         }
+        function replay(){
+            EmptyHand('hand');
+            EmptyHand('house');
+            document.getElementById("Draw").disabled = false;   
+            document.getElementById("Stay").disabled = false; 
+            document.getElementById('resultat').textContent = ""
+        }
         function Score(nameElem) {
             var aces = 0;
             var score = 0;
@@ -118,9 +125,9 @@
             document.getElementById("Stay").disabled = true;   
             getCard('house');
             getCard('house')//setTimeout(getCard('house'), 2000);
-            //for(var i = 0; (Score('house') < 17) || (i > 10);i++){
-            //    getCard('house')//setTimeout(getCard('house'), 2000);
-            //}
+            for(var i = 0; (Score('house') < 17) && (i < 10);i++){
+                getCard('house')//setTimeout(getCard('house'), 2000);
+            }
             console.log("endturn = " + Score('house'))
             result(Score('hand'),Score('house'))//setTimeout(result('hand','house'), 5000);
         } 
@@ -171,6 +178,7 @@
         <h1 id="resultat"></h1>
         <button onclick="getCard('hand')" id="Draw">new Card</button>
         <button onclick="endTurn()" id="Stay">rester</button>
+        <button onclick="replay()" id="Replay">replay</button>
 
         <button onclick="EmptyHand('hand')" id="Button2">empty Hand</button>
         <button onclick="shuffleDeck()" id="ButtonS">shuffle</button>

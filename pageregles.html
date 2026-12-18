@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet" />
+    <script src="pageweb.js"></script>
+    <title>BlackJAckPI_de_Elias_et_Brett_regles</title>
+</head>
+<body>
+    <h1>Regles du BlackJack ! </h1>
+    <p>Si on ne connait pas du tout le <strong><cite>BlackJack</cite></strong> les regles peuvent paraitres complex au depart. Mais ne vous 
+    inquietez pas nous allons toutes vous les expliquez ! De plus, la version jouable sur ce site est une version simplifiee, nous expliqueront 
+    donc que celle utile sur ce site</p>
+
+    <h2><strong>But du jeu:</strong></h2>
+    <p>La partie oppose individuellement chaque joueur a la banque. Le but est de battre le croupier(sur notre site le programme) sans depasser
+    le score de 21. Des qu'un joueur fait plus que 21, on dit qu'il "brule" et il perd.
+    </p>
+    <p>Les valeurs des cartes sont les suivantes:<ul><li>de 2 a 9 : valeur nominale de la carte</li>
+    <li>de 10 au roi (surnommees "buches"): 10 points</li>
+    <li>as : 1 ou 11 points (au choix du joueur)</li>
+    </ul></p>
+    <p> Un <cite><strong>blackjack</strong></cite> est la situation ou le joueur recoit, des le debut du jeu, un as et une buche. Si le joueur 
+    atteint 21 points avec plus de deux cartes, on compte 21 points et non blackjack</p>
+
+    <h2><strong>Deroulement de la partie</strong></h2>
+    <p>Au debut de la partie, le croupier distribue une carte face visible a chaque joueur et une carte face visible pour lui. Il tire ensuite 
+    pour chaque joueur uniquement une seconde carte.</p>
+    <P>Vous commencez donc avec deux cartes et avez desormais plusieurs possibilitees:<ul><li>Si vous avez un <cite><strong>BlackJack</strong></cite> 
+    vous n'avez aucun choix a faire et vous attendez l'annonce du resultat</li>
+    <li>Demander une ou plusieurs cartes supplementaires, afin de se rapprocher de 21, sans le depasser</li>
+    <li>S'arreter et donc conserver ses cartes et son score actuel</li></ul></P>
+    
+    <h2><strong>Fin de la partie</strong></h2>
+    <p>une fois que tout les joueurs ont fini de demander des cartes, le croupier en tire pour lui jusqu'a avoir un score egal ou supperieur a 17. 
+    Une fois fais, on compare les resultats<ul><li>si vous avez un score plus eleve que le croupier ou un <cite><strong>BlackJack</strong></cite>
+    vous gagnez (sauf si le croupier en possede un egalement)</li>
+    <li>Si le croupier possede un <cite><strong>BlackJack</strong></cite> et vous non, ou que votre score est plus faible que le sien
+     dans ce cas vous avez perdu</li>
+    <li>Si vous avez depasse le score de 21, vous avez "brule" et dans ce cas vous avez perdu</li>
+    <li>Si votre score et egale a celui du croupier dans ce cas il y a egalite </li></ul></p>
+
+    <h2><strong>vous connaissez desormais les regles pour jouer au Blackjack de ce site !</strong></h2>
+    
+    <button onclick=redirection_menu() id="Button">menu</button>
+    <button onclick=redirection_jouer() id="Button">jouer</button>
+</body>
+</html>

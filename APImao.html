@@ -17,11 +17,12 @@
             console.log("deckRequest :", await deckRequest)
             deckData = await deckRequest.json()
             console.log("deckData :", await deckData)
+            
+            document.getElementById("Button").disabled = false;    
         }
         async function getCard() { 
-            document.getElementById("Button").disabled = true;
-            if (deckData.remaining == 0)
-                shuffleDeck();
+            //document.getElementById("Button").disabled = true;
+
             const cardRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/draw/?count=1')
             
             console.log("cardRequest :", await cardRequest)
@@ -30,7 +31,12 @@
 
             document.getElementById('val').innerHTML = cardData.cards[0].value + " " + cardData.cards[0].suit
             document.getElementById('img').src = cardData.cards[0].image
-            document.getElementById("Button").disabled = false;    
+            
+            console.log(cardData.remaining)
+            if (cardData.remaining == 0){
+                document.getElementById("Button").disabled = true;    
+                shuffleDeck();
+            }
         }
         getDeck()
         </script>
@@ -48,6 +54,7 @@
     <body>
         <h1 id="val">Pich a card with the button</h1>
         <button onclick="getCard()" id="Button">new Card</button>
+        <button onclick="shuffleDeck()" id="ButtonS">shuffle</button>
         <img src="url" alt="" id="img"></img>
     </body>
 </html>

@@ -19,6 +19,8 @@
             console.log("deckRequest :", await deckRequest)
             deckData = await deckRequest.json()
             console.log("deckData :", await deckData)
+            
+            document.getElementById("Button").disabled = false;    
         }
         async function HandSpace() {
             const ul = document.getElementById("hand");
@@ -88,9 +90,6 @@
             document.getElementById('handValue').textContent = "Hand = " + score
         }
         async function getCard(nameElem) { 
-            document.getElementById("Button").disabled = true;
-            if (deckData.remaining == 0)
-                shuffleDeck();
             const cardRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/draw/?count=1')
             
             console.log("cardRequest :", await cardRequest)
@@ -101,8 +100,13 @@
             document.getElementById('h2' + indice).textContent = cardData.cards[0].value + " " + cardData.cards[0].suit
             document.getElementById('img' + indice).src = cardData.cards[0].image
             indice = indice+1
-            HandScore()
-            document.getElementById("Button").disabled = false;    
+            HandScore()  
+
+            console.log(cardData.remaining)
+            if (cardData.remaining == 0){
+                document.getElementById("Button").disabled = true;    
+                shuffleDeck();
+            }
         }
         getDeck()
         </script>
@@ -120,6 +124,7 @@
     <body>
         <button onclick="getCard('')" id="Button">new Card</button>
         <button onclick="EmptyHand()" id="Button2">empty Hand</button>
+        <button onclick="shuffleDeck()" id="ButtonS">shuffle</button>
         <h2 id = "handValue"> Hand </h2>
         <ul id = "hand">
             <h1 id="val">Pich a card with the button</h1>
@@ -127,3 +132,4 @@
         </ol>
     </body>
 </html>
+

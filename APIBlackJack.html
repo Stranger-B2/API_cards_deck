@@ -2,7 +2,6 @@
 <html>
     <script>
         var deckData;
-        var indice = 0;
         async function getDeck() {
             //const deckRequest = await fetch('https://zelda.fanapis.com/api/games?name=Spirit%20Track')
             const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/new/shuffle')
@@ -20,33 +19,35 @@
             deckData = await deckRequest.json()
             console.log("deckData :", await deckData)
             
-            document.getElementById("Button").disabled = false;    
+            document.getElementById("Draw").disabled = false;    
         }
-        async function HandSpace() {
-            const ul = document.getElementById("hand");
+        async function ulSpace(nameElem) {
+            const ul = document.getElementById(nameElem);
             const li = document.createElement("li");
-            li.id = "li"+indice;
+            const indice = ul.querySelectorAll('li').length+1;
+            li.id = nameElem+"li"+indice;
             const h2 = document.createElement("h2")
-            h2.id = "h2"+indice;
+            h2.id = nameElem+"h2"+indice;
             const img = document.createElement("img")
-            img.id = "img"+indice;
+            img.id = nameElem+"img"+indice;
             ul.appendChild(li);
             li.appendChild(h2);
             li.appendChild(img);
         }
-        async function EmptyHand() {
-            const ul = document.getElementById("hand");
-            for(indice--;indice >= 0 ;indice--){
-                document.getElementById("li"+indice).remove();
+        async function EmptyHand(nameElem) {
+            const ul = document.getElementById(nameElem);
+            var indice = ul.querySelectorAll('li').length;
+            for(;indice > 0 ;indice--){
+                document.getElementById(nameElem+"li"+indice).remove();
             }
-            indice =0;
-            HandScore()
+            Score(nameElem)
         }
-        async function HandScore() {
+        function Score(nameElem) {
             var aces = 0;
             var score = 0;
-            for(var i = indice-1; i >=0; i--){
-                switch(document.getElementById("h2"+i).textContent[0]+document.getElementById("h2"+i).textContent[1]){
+            for(var i = document.getElementById(nameElem).querySelectorAll('li').length; i >0; i--){
+                console.log("boucle")
+                switch(document.getElementById(nameElem+"h2"+i).textContent[0]+document.getElementById(nameElem+"h2"+i).textContent[1]){
                     case 'AC':
                         aces += 1;
                         break;
@@ -87,8 +88,42 @@
                     score += 11;
                 }
             }
-            document.getElementById('handValue').textContent = "Hand = " + score
+            document.getElementById(nameElem+'Value').textContent = nameElem+" = " + score
+            return score
         }
+        function result(player, house) {
+            console.log("p "+player)
+            console.log("h "+house)
+            document.getElementById('resultat').textContent = "failed"
+            if (player > 21){
+                if (house >21){
+                    document.getElementById('resultat').textContent = "Tout le monde à perdu"
+                }else{
+                    document.getElementById('resultat').textContent = "Vous avez perdu"
+                }
+                return
+            }
+            if (player > house){
+                document.getElementById('resultat').textContent = "Vous avez gagnez"
+                return
+            }
+            if(player == house){
+                document.getElementById('resultat').textContent = "Égalité"
+                return
+            }
+            document.getElementById('resultat').textContent = "Vous avez perdu"
+        }
+        async function endTurn() {
+            document.getElementById("Draw").disabled = true;   
+            document.getElementById("Stay").disabled = true;   
+            getCard('house');
+            getCard('house')//setTimeout(getCard('house'), 2000);
+            //for(var i = 0; (Score('house') < 17) || (i > 10);i++){
+            //    getCard('house')//setTimeout(getCard('house'), 2000);
+            //}
+            console.log("endturn = " + Score('house'))
+            result(Score('hand'),Score('house'))//setTimeout(result('hand','house'), 5000);
+        } 
         async function getCard(nameElem) { 
             const cardRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/draw/?count=1')
             
@@ -96,17 +131,19 @@
             const cardData = await cardRequest.json()
             console.log("cardData :", await cardData)
 
-            HandSpace()
-            document.getElementById('h2' + indice).textContent = cardData.cards[0].value + " " + cardData.cards[0].suit
-            document.getElementById('img' + indice).src = cardData.cards[0].image
-            indice = indice+1
-            HandScore()  
+            ulSpace(nameElem)
+            const indice = document.getElementById(nameElem).querySelectorAll('li').length;
+            document.getElementById(nameElem + 'h2' + indice).textContent = cardData.cards[0].value + " " + cardData.cards[0].suit
+            document.getElementById(nameElem + 'img' + indice).src = cardData.cards[0].image
+            var score = Score(nameElem)  
 
             console.log(cardData.remaining)
             if (cardData.remaining == 0){
-                document.getElementById("Button").disabled = true;    
+                document.getElementById("Draw").disabled = true;    
                 shuffleDeck();
             }
+            if(nameElem == 'hand' && score > 21)
+                endTurn()
         }
         getDeck()
         </script>
@@ -120,16 +157,34 @@
         .el{
             background-color: purple;
         }
+        div{
+            display: inline;
+        }
+        ul{
+            display: inline;
+        }
+        li{
+            display: inline;
+        }
     </style>
     <body>
-        <button onclick="getCard('')" id="Button">new Card</button>
-        <button onclick="EmptyHand()" id="Button2">empty Hand</button>
+        <h1 id="resultat"></h1>
+        <button onclick="getCard('hand')" id="Draw">new Card</button>
+        <button onclick="endTurn()" id="Stay">rester</button>
+
+        <button onclick="EmptyHand('hand')" id="Button2">empty Hand</button>
         <button onclick="shuffleDeck()" id="ButtonS">shuffle</button>
+        <div id = handDiv>
         <h2 id = "handValue"> Hand </h2>
         <ul id = "hand">
             <h1 id="val">Pich a card with the button</h1>
-            <img src="url" alt="" id="img"></img>
-        </ol>
+        </ul>
+        </div>
+        <div id = houseDiv>
+        <h2 id = "houseValue"> House </h2>
+        <ul id = "house">
+        </ul>
+        </div>
     </body>
 </html>
 

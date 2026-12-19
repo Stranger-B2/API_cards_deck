@@ -58,6 +58,7 @@ async function replay(){
     document.getElementById('resultat').textContent = "";
     await getCard('hand');
     await getCard('hand');
+    await getCard('house');
     if (Score('hand') == 21){
         document.getElementById('resultat').textContent = "BlackJack";
         BlockGame(true);
@@ -144,8 +145,11 @@ function result(player, house) {
 }
 async function endTurn() {
     BlockGame(true);
-    await getCard('house');
     await getCard('house');//setTimeout(getCard('house'), 2000);
+    if(Score('house')==21){
+        document.getElementById('resultat').textContent = "BlackJack pour le croupier, Vous avez perdu";
+        return;
+    }
     for(var i = 0; (Score('house') < 17) && (i < 10);i++){
         await getCard('house');//setTimeout(getCard('house'), 2000);
     }
@@ -197,6 +201,9 @@ function BlockGame(state){
         document.getElementById("val").textContent = "piocher une carte avec le bouton";
     }
 }
+window.addEventListener('pageshow', () => {
+    BlockGame(true);
+});
 /*async function buttonGetCard(nameElem){
     await getCard(nameElem)
 }*/

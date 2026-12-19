@@ -174,8 +174,7 @@ async function getCard(nameElem) {
     var score = Score(nameElem);
     console.log(cardData.remaining);
     if (cardData.remaining == 0){
-        document.getElementById("Draw").disabled = true;    
-        shuffleDeck();
+        await shuffleDeck();
     }
     if(nameElem == 'hand' && score > 21)
         endTurn();
@@ -190,7 +189,6 @@ async function getOneCard(nameElem) {
     document.getElementById('img').alt =        cardData.cards[0].value + " " + cardData.cards[0].suit;
     console.log(cardData.remaining);
     if (cardData.remaining == 0){
-        document.getElementById(nameElem).disabled = true;    
         shuffleDeck();
     }
 }

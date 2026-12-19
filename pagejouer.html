@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,45 +11,47 @@
             BlockGame(true);
         });
     </script>
-    <title>BlackJAckPI_de_Elias_et_Brett_jouer</title>
+    <title>Jouer - BlackJAckPI de Elias et Brett</title>
 </head>
+
 <body>
-    <div class="top_page">
-        <button onclick=redirection_regles() id="Button">regles</button>
+    <header class="top_page">
+        <button onclick=redirection_menu() id="Button">menu</button>
         <h1>BlackJAckPI de Elias et Brett</h1>
+        <button onclick=redirection_regles() id="Button">règles</button>
+    </header>
+    <main>
+        <h2>On se fait une partie de <cite><strong> BlackJack</strong></cite> !</h2>
+
+        <p>si vous ne connaissez pas les regles nous vous conseillons de d'abord d'aller sur
+            <a href=pageregles.html>la page des regles du <cite><strong>BlackJack</strong></cite></a>
+        </p>
+
+
+
+        <h2 id="resultat"></h2>
+        <button onclick="getCard('hand')" id="Draw">tirer</button>
+        <button onclick="endTurn()" id="Stay">rester</button>
+        <button onclick="replay()" id="Replay">jouer</button>
+
+        <div id=handDiv>
+            <h2 id="val"></h2>
+            <h3 id="handValue">Main du joueur</h3>
+            <ul id="hand">
+            </ul>
+        </div>
+        <div id=houseDiv>
+            <h3 id="houseValue">Main du croupier</h3>
+                <ul id="house">
+                </ul>
+        </div>
+    </main>
+
+    <footer class="bottom_page">
+        <button onclick=redirection_regles() id="Button">règles</button>
         <button onclick=redirection_menu() id="Button">menu</button>
-    </div>
-
-    <h1>On se fait une partie de <cite><strong> BlackJack</strong></cite> !</h1>
-
-    <p>si vous ne connaissez pas les regles nous vous conseillons de d'abord d'aller sur 
-    <a href=pageregles.html>la page des regles du <cite><strong>BlackJack</strong></cite></a> </p>
-
-
-    
-    <h1 id="resultat"></h1>
-    <button onclick="getCard('hand')" id="Draw" >tirer</button>
-    <button onclick="endTurn()" id="Stay">rester</button>
-    <button onclick="replay()" id="Replay">jouer</button>
-
-    <div id = handDiv>
-    <h1 id="val"></h1>
-    <h2 id = "handValue">Main du joueur</h2>
-    <ul id = "hand">
-    </ul>
-    </div>
-    <div id = houseDiv>
-    <h2 id = "houseValue">Main du croupier</h2>
-    <ul id = "house">
-    </ul>
-    </div>
-
-
-
-    <div class="bottom_page">
-        <button onclick=redirection_regles() id="Button">regles</button>
-        <button onclick=redirection_menu() id="Button">menu</button>
-    </div>
+    </footer>
 
 </body>
+
 </html>

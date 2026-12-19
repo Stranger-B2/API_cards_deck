@@ -3,7 +3,7 @@ body{
     color: whitesmoke;
 }
 p{
-    font-size: 20px;
+    font-size: 1.2rem;
 }
 
 .top_page{
@@ -37,14 +37,4 @@ button{
     display: inline-block;  
 }
 
-/*je te les ai laisse mais je vois pas a quoi ils servent 226*314
 
-button #carte{
-    background-color: red;
-    width: 5%;
-    height: 50%;
-    margin: 0%;
-}
-.el{
-    background-color: purple;
-}

@@ -20,15 +20,13 @@ async function getDeck() {
     deckData = await deckRequest.json();
     console.log("deckData :", await deckData);
 }
-async function shuffleDeck(nameElem) {
+async function shuffleDeck() {
     //const deckRequest = await fetch('https://zelda.fanapis.com/api/games?name=Spirit%20Track')
     const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/shuffle');
     
     console.log("deckRequest :", await deckRequest);
     deckData = await deckRequest.json();
     console.log("deckData :", await deckData);
-    
-    document.getElementById(nameElem).disabled = false;    
 }
 async function ulSpace(nameElem) {
     const ul = document.getElementById(nameElem);
@@ -55,7 +53,7 @@ async function EmptyHand(nameElem) {
 async function replay(){
     EmptyHand('hand');
     EmptyHand('house');
-    await shuffleDeck('Draw');
+    await shuffleDeck();
     BlockGame(false);
     document.getElementById('resultat').textContent = "";
     await getCard('hand');
@@ -174,7 +172,7 @@ async function getCard(nameElem) {
     console.log(cardData.remaining);
     if (cardData.remaining == 0){
         document.getElementById("Draw").disabled = true;    
-        shuffleDeck('Draw');
+        shuffleDeck();
     }
     if(nameElem == 'hand' && score > 21)
         endTurn();
@@ -190,7 +188,7 @@ async function getOneCard(nameElem) {
     console.log(cardData.remaining);
     if (cardData.remaining == 0){
         document.getElementById(nameElem).disabled = true;    
-        shuffleDeck(nameElem);
+        shuffleDeck();
     }
 }
 function BlockGame(state){

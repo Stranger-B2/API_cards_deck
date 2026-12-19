@@ -33,6 +33,9 @@ button{
     width: 226px;
     height: 314px;
 }
+li{
+            display: inline-block;  
+}
 /*je te les ai laisse mais je vois pas a quoi ils servent 226*314
 
 button #carte{

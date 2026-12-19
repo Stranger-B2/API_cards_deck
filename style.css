@@ -5,3 +5,44 @@ body{
 p{
     font-size: 20px;
 }
+
+.top_page{
+    background-color: brown;
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0;
+    
+}
+
+.bottom_page{
+    display:flex;
+    align-items: flex-end;
+}
+
+button{
+    width: 15%;
+    line-height: 2.5;
+    font-size:medium;
+}
+
+.carte_a_tirer{
+    display:flex;
+    flex-direction: column;
+}
+
+#img{
+    width: 226px;
+    height: 314px;
+}
+/*je te les ai laisse mais je vois pas a quoi ils servent 226*314
+
+button #carte{
+    background-color: red;
+    width: 5%;
+    height: 50%;
+    margin: 0%;
+}
+.el{
+    background-color: purple;
+}

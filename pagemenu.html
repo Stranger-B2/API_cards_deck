@@ -8,16 +8,32 @@
     <title>BlackJAckPI_de_Elias_et_Brett_menu</title>
 </head>
 <body>
-    <h1>BlackJAckPI de Elias et Brett</h1>
+    <div class="top_page">
+        <button onclick=redirection_regles() id="Button">regles</button>
+        <h1>BlackJAckPI de Elias et Brett</h1>
+        <button onclick=redirection_jouer() id="Button">jouer</button>
+    </div>
+    
+
+    <h1>Qu'est ce que cette page web ?</h1>
+
     <p>Cette page web a pour but de tester le fonctionnement d'une API ainsi que notre niveau de Programmation pour nous, 
     et de vous apprendre (si vous ne savez pas) et vous faire jouer au <strong><cite>BlackJack</cite></strong>. Car corriger 
     un devoir peut etre <cite>fun</cite> aussi !!!</p>
 
     <h2>Si vous le souhaitez vous pouvez deja tirer des cartes ici</h2>
 
+    <div class="carte_a_tirer">
+        <h2 id="val">il vous suffit d'appuyer sur ce bouton</h2>
+        <button onclick="getCard()" id="carte">tirer une carte</button>
+        <img src="url" alt="" id="img"></img>
+    </div>
+    
 
-    <button onclick=redirection_regles() id="Button">regles</button>
-    <button onclick=redirection_jouer() id="Button">jouer</button>
+    <div class="bottom_page">
+        <button onclick=redirection_regles() id="Button">regles</button>
+        <button onclick=redirection_jouer() id="Button">jouer</button>
+    </div>
 </body>
 </html>
 

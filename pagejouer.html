@@ -22,18 +22,18 @@
 
     
     <h1 id="resultat"></h1>
-    <button onclick="getCard('hand')" id="Draw" >tirer</button>
-    <button onclick="endTurn()" id="Stay">rester</button>
+    <button disabled onclick="getCard('hand')" id="Draw" >tirer</button>
+    <button disabled onclick="endTurn()" id="Stay">rester</button>
     <button onclick="replay()" id="Replay">jouer</button>
 
     <div id = handDiv>
-    <h2 id = "handValue"> Hand </h2>
+    <h1 id="val">pour commencer une nouvelle partie appuyer sur le bouton jouer</h1>
+    <h2 id = "handValue">Main du joueur</h2>
     <ul id = "hand">
-        <h1 id="val">piocher une carte avec le bouton</h1>
     </ul>
     </div>
     <div id = houseDiv>
-    <h2 id = "houseValue"> House </h2>
+    <h2 id = "houseValue">Main du croupier</h2>
     <ul id = "house">
     </ul>
     </div>

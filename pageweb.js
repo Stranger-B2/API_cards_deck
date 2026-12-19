@@ -51,12 +51,17 @@ async function EmptyHand(nameElem) {
     }
     Score(nameElem)
 }
-function replay(){
+async function replay(){
     EmptyHand('hand');
     EmptyHand('house');
-    document.getElementById("Draw").disabled = false;   
-    document.getElementById("Stay").disabled = false; 
-    document.getElementById('resultat').textContent = ""
+    BlockGame(false);
+    document.getElementById('resultat').textContent = "";
+    await getCard('hand');
+    await getCard('hand');
+    if (Score('hand') == 21){
+        document.getElementById('resultat').textContent = "BlackJack";
+        BlockGame(true);
+    }
 }
 function Score(nameElem) {
     var aces = 0;
@@ -104,12 +109,18 @@ function Score(nameElem) {
             score += 11;
         }
     }
-    document.getElementById(nameElem+'Value').textContent = nameElem+" = " + score
-    return score
+    var val;
+    if(nameElem == 'hand')
+        val = "Main du joueur"+" = " + score
+    
+    if(nameElem == 'house')
+        val = "Main du croupier"+" = " + score
+    document.getElementById(nameElem+'Value').textContent = val;
+    return score;
 }
 function result(player, house) {
-    const pHand = Score('hand');
-    const hHand = Score('house');
+    const pHand = Score(player);
+    const hHand = Score(house);
     console.log("p "+pHand);
     console.log("h "+hHand);
     document.getElementById('resultat').textContent = "failed";
@@ -132,15 +143,14 @@ function result(player, house) {
     document.getElementById('resultat').textContent = "Vous avez perdu";
 }
 async function endTurn() {
-    document.getElementById("Draw").disabled = true;   
-    document.getElementById("Stay").disabled = true;   
+    BlockGame(true);
     await getCard('house');
     await getCard('house');//setTimeout(getCard('house'), 2000);
     for(var i = 0; (Score('house') < 17) && (i < 10);i++){
         await getCard('house');//setTimeout(getCard('house'), 2000);
     }
     console.log("endturn = " + Score('house'));
-    result(Score('hand'),Score('house'));//setTimeout(result('hand','house'), 5000);
+    result('hand','house');//setTimeout(result('hand','house'), 5000);
 } 
 async function getCard(nameElem) { 
     //if (document.getElementById("Draw").disabled ==true)
@@ -175,6 +185,16 @@ async function getOneCard(nameElem) {
     if (cardData.remaining == 0){
         document.getElementById(nameElem).disabled = true;    
         shuffleDeck(nameElem);
+    }
+}
+function BlockGame(state){
+    console.log("damn");
+    document.getElementById("Draw").disabled = state;    
+    document.getElementById("Stay").disabled = state;    
+    if(state){
+        document.getElementById("val").textContent = "pour commencer une nouvelle partie appuyer sur le bouton jouer";
+    }else{
+        document.getElementById("val").textContent = "piocher une carte avec le bouton";
     }
 }
 /*async function buttonGetCard(nameElem){

@@ -1,3 +1,4 @@
+
 body{
     background-color: rgb(1, 1, 34);
     color: whitesmoke;
@@ -17,18 +18,6 @@ p{
     font-size: 1.2rem;
 }
 
-.top_page{
-    background-color: brown;
-    display:flex;
-    justify-content: space-between;
-    align-items: baseline;
-}
-
-.bottom_page{
-    display:flex;
-    align-items: flex-end;
-}
-
 button{
     width: 15%;
     line-height: 2.5;
@@ -37,14 +26,15 @@ button{
     margin-left: 1%;
 }
 
+.bottom_page{
+    display:flex;
+    align-items: flex-end;
+}
+
 .carte_a_tirer{
     display:flex;
     align-items: center;
     flex-direction: column;
-}
-
-#img{
-    width: 15em;
 }
 
 .cardDisplay{
@@ -59,7 +49,15 @@ button{
     width: fit-content;
 }
 
-@media screen and ((max-width : 200px) or (max-height : 350px)) {
+.top_page{
+    background-color: brown;
+    display:flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+
+@media screen and ((max-width : 280px) or (max-height : 350px)) {
     button{
         width: fit-content;
         line-height: 0.5;
@@ -79,11 +77,12 @@ button{
         font-size: 0.3rem;
     }
 
-    #img,img{
-        width: 50%;
-        height: 50%;
+    img{
+        width: 15em;
     }
-
+    #img{
+        width: 5em;
+    }
 
     .top_page{
         background-color: brown;

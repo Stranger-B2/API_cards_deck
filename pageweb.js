@@ -35,6 +35,7 @@ async function ulSpace(nameElem) {
     const li = document.createElement("li");
     const indice = ul.querySelectorAll('li').length+1;
     li.id = nameElem+"li"+indice;
+    li.classList.add('cardDisplay');
     const h2 = document.createElement("h2");
     h2.id = nameElem+"h2"+indice;
     const img = document.createElement("img");

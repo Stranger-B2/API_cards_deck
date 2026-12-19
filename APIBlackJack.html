@@ -99,22 +99,24 @@
             return score
         }
         function result(player, house) {
-            console.log("p "+player)
-            console.log("h "+house)
+            const pHand = Score('hand')
+            const hHand = Score('house')
+            console.log("p "+pHand)
+            console.log("h "+hHand)
             document.getElementById('resultat').textContent = "failed"
-            if (player > 21){
-                if (house >21){
+            if (pHand > 21){
+                if (hHand >21){
                     document.getElementById('resultat').textContent = "Tout le monde à perdu"
                 }else{
                     document.getElementById('resultat').textContent = "Vous avez perdu"
                 }
                 return
             }
-            if (player > house){
+            if (pHand > hHand || hHand >21){
                 document.getElementById('resultat').textContent = "Vous avez gagnez"
                 return
             }
-            if(player == house){
+            if(pHand == hHand){
                 document.getElementById('resultat').textContent = "Égalité"
                 return
             }
@@ -123,15 +125,17 @@
         async function endTurn() {
             document.getElementById("Draw").disabled = true;   
             document.getElementById("Stay").disabled = true;   
-            getCard('house');
-            getCard('house')//setTimeout(getCard('house'), 2000);
+            await getCard('house');
+            await getCard('house')//setTimeout(getCard('house'), 2000);
             for(var i = 0; (Score('house') < 17) && (i < 10);i++){
-                getCard('house')//setTimeout(getCard('house'), 2000);
+                await getCard('house')//setTimeout(getCard('house'), 2000);
             }
             console.log("endturn = " + Score('house'))
             result(Score('hand'),Score('house'))//setTimeout(result('hand','house'), 5000);
         } 
         async function getCard(nameElem) { 
+            //if (document.getElementById("Draw").disabled ==true)
+            //    return
             const cardRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/draw/?count=1')
             
             console.log("cardRequest :", await cardRequest)
@@ -152,6 +156,9 @@
             if(nameElem == 'hand' && score > 21)
                 endTurn()
         }
+        /*async function buttonGetCard(nameElem){
+            await getCard(nameElem)
+        }*/
         getDeck()
         </script>
     <style>
@@ -176,7 +183,7 @@
     </style>
     <body>
         <h1 id="resultat"></h1>
-        <button onclick="getCard('hand')" id="Draw">new Card</button>
+        <button onclick="getCard('hand')" id="Draw" >new Card</button>
         <button onclick="endTurn()" id="Stay">rester</button>
         <button onclick="replay()" id="Replay">replay</button>
 

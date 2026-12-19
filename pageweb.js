@@ -204,9 +204,6 @@ function BlockGame(state){
         document.getElementById("val").textContent = "piocher une carte avec le bouton";
     }
 }
-window.addEventListener('pageshow', () => {
-    BlockGame(true);
-});
 /*async function buttonGetCard(nameElem){
     await getCard(nameElem)
 }*/

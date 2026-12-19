@@ -55,6 +55,7 @@ async function EmptyHand(nameElem) {
 async function replay(){
     EmptyHand('hand');
     EmptyHand('house');
+    await shuffleDeck('Draw');
     BlockGame(false);
     document.getElementById('resultat').textContent = "";
     await getCard('hand');

@@ -4,20 +4,20 @@
         var deckData;
         async function getDeck() {
             //const deckRequest = await fetch('https://zelda.fanapis.com/api/games?name=Spirit%20Track')
-            const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/new/shuffle')
+            const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/new/shuffle');
             //const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/new/shuffle/?cards=AS,AD,Ah,AC')
             
-            console.log("deckRequest :", await deckRequest)
-            deckData = await deckRequest.json()
-            console.log("deckData :", await deckData)
+            console.log("deckRequest :", await deckRequest);
+            deckData = await deckRequest.json();
+            console.log("deckData :", await deckData);
         }
         async function shuffleDeck() {
             //const deckRequest = await fetch('https://zelda.fanapis.com/api/games?name=Spirit%20Track')
-            const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/shuffle')
+            const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/shuffle');
             
-            console.log("deckRequest :", await deckRequest)
-            deckData = await deckRequest.json()
-            console.log("deckData :", await deckData)
+            console.log("deckRequest :", await deckRequest);
+            deckData = await deckRequest.json();
+            console.log("deckData :", await deckData);
             
             document.getElementById("Draw").disabled = false;    
         }
@@ -26,9 +26,9 @@
             const li = document.createElement("li");
             const indice = ul.querySelectorAll('li').length+1;
             li.id = nameElem+"li"+indice;
-            const h2 = document.createElement("h2")
+            const h2 = document.createElement("h2");
             h2.id = nameElem+"h2"+indice;
-            const img = document.createElement("img")
+            const img = document.createElement("img");
             img.id = nameElem+"img"+indice;
             ul.appendChild(li);
             li.appendChild(h2);
@@ -99,62 +99,62 @@
             return score
         }
         function result(player, house) {
-            const pHand = Score('hand')
-            const hHand = Score('house')
-            console.log("p "+pHand)
-            console.log("h "+hHand)
-            document.getElementById('resultat').textContent = "failed"
+            const pHand = Score('hand');
+            const hHand = Score('house');
+            console.log("p "+pHand);
+            console.log("h "+hHand);
+            document.getElementById('resultat').textContent = "failed";
             if (pHand > 21){
                 if (hHand >21){
-                    document.getElementById('resultat').textContent = "Tout le monde à perdu"
+                    document.getElementById('resultat').textContent = "Tout le monde à perdu";
                 }else{
-                    document.getElementById('resultat').textContent = "Vous avez perdu"
+                    document.getElementById('resultat').textContent = "Vous avez perdu";
                 }
-                return
+                return;
             }
             if (pHand > hHand || hHand >21){
-                document.getElementById('resultat').textContent = "Vous avez gagnez"
-                return
+                document.getElementById('resultat').textContent = "Vous avez gagnez";
+                return;
             }
             if(pHand == hHand){
-                document.getElementById('resultat').textContent = "Égalité"
-                return
+                document.getElementById('resultat').textContent = "Égalité";
+                return;
             }
-            document.getElementById('resultat').textContent = "Vous avez perdu"
+            document.getElementById('resultat').textContent = "Vous avez perdu";
         }
         async function endTurn() {
             document.getElementById("Draw").disabled = true;   
             document.getElementById("Stay").disabled = true;   
             await getCard('house');
-            await getCard('house')//setTimeout(getCard('house'), 2000);
+            await getCard('house');//setTimeout(getCard('house'), 2000);
             for(var i = 0; (Score('house') < 17) && (i < 10);i++){
-                await getCard('house')//setTimeout(getCard('house'), 2000);
+                await getCard('house');//setTimeout(getCard('house'), 2000);
             }
-            console.log("endturn = " + Score('house'))
-            result(Score('hand'),Score('house'))//setTimeout(result('hand','house'), 5000);
+            console.log("endturn = " + Score('house'));
+            result(Score('hand'),Score('house'));//setTimeout(result('hand','house'), 5000);
         } 
         async function getCard(nameElem) { 
             //if (document.getElementById("Draw").disabled ==true)
             //    return
-            const cardRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/draw/?count=1')
+            const cardRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/draw/?count=1');
             
-            console.log("cardRequest :", await cardRequest)
-            const cardData = await cardRequest.json()
-            console.log("cardData :", await cardData)
+            console.log("cardRequest :", await cardRequest);
+            const cardData = await cardRequest.json();
+            console.log("cardData :", await cardData);
 
             ulSpace(nameElem)
             const indice = document.getElementById(nameElem).querySelectorAll('li').length;
-            document.getElementById(nameElem + 'h2' + indice).textContent = cardData.cards[0].value + " " + cardData.cards[0].suit
-            document.getElementById(nameElem + 'img' + indice).src = cardData.cards[0].image
-            var score = Score(nameElem)  
+            document.getElementById(nameElem + 'h2' + indice).textContent = cardData.cards[0].value + " " + cardData.cards[0].suit;
+            document.getElementById(nameElem + 'img' + indice).src = cardData.cards[0].image;
+            var score = Score(nameElem);
 
-            console.log(cardData.remaining)
+            console.log(cardData.remaining);
             if (cardData.remaining == 0){
                 document.getElementById("Draw").disabled = true;    
                 shuffleDeck();
             }
             if(nameElem == 'hand' && score > 21)
-                endTurn()
+                endTurn();
         }
         /*async function buttonGetCard(nameElem){
             await getCard(nameElem)

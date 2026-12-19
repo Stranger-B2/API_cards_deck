@@ -20,7 +20,25 @@
     <a href=pageregles.html>la page des regles du <cite><strong>BlackJack</strong></cite></a> </p>
 
 
-    /*espace pour les boutons du BlackJack une fois les fonctions implementee dans le doc js*/
+    
+    <h1 id="resultat"></h1>
+    <button onclick="getCard('hand')" id="Draw" >new Card</button>
+    <button onclick="endTurn()" id="Stay">rester</button>
+    <button onclick="replay()" id="Replay">replay</button>
+
+    <button onclick="EmptyHand('hand')" id="Button2">empty Hand(pour des tests à supprimer)</button>
+    <button onclick="shuffleDeck('hand')" id="ButtonS">shuffle(pour des tests à supprimer)</button>
+    <div id = handDiv>
+    <h2 id = "handValue"> Hand </h2>
+    <ul id = "hand">
+        <h1 id="val">Pich a card with the button</h1>
+    </ul>
+    </div>
+    <div id = houseDiv>
+    <h2 id = "houseValue"> House </h2>
+    <ul id = "house">
+    </ul>
+    </div>
 
 
 

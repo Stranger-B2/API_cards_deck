@@ -78,12 +78,12 @@ button{
     p,li,ul{
         font-size: 0.3rem;
     }
-  
 
-    #img{
+    #img,img{
         width: 50%;
         height: 50%;
     }
+
 
     .top_page{
         background-color: brown;

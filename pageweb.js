@@ -57,7 +57,7 @@ async function EmptyHand(nameElem) {
     }
     Score(nameElem)
 }
-//affiche le score de l'e,nsemble des carte d'une balise ul en suivant les règles du blackJack
+//affiche le score de l'ensemble des carte d'une balise ul en suivant les règles du blackJack
 function Score(nameElem) {
     var aces = 0;
     var score = 0;
@@ -115,7 +115,7 @@ function Score(nameElem) {
     document.getElementById(nameElem+'Value').textContent = val;
     return score;
 }
-//bloque les boutonspour continuer une partie de blackJack, et affiche un conseil sur les actions possible du joueur
+//bloque les boutons pour continuer une partie de blackJack, et affiche un conseil sur les actions possible du joueur
 function BlockGame(state){
     document.getElementById("Draw").disabled = state;    
     document.getElementById("Stay").disabled = state;    

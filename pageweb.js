@@ -110,6 +110,9 @@ function Score(nameElem) {
             score += 11;
         }
     }
+    if (score > 31){
+        location.reload()
+    }
     var val;
     if(nameElem == 'hand')
         val = "Main du joueur"+" = " + score

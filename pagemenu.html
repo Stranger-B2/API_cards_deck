@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,34 +8,34 @@
     <script src="pageweb.js"></script>
     <title>BlackJAckPI_de_Elias_et_Brett_menu</title>
 </head>
+
 <body>
-    <div class="top_page">
-        <button onclick=redirection_regles() id="Button">regles</button>
+    <header class="top_page">
+        <button onclick=redirection_regles() id="Button">règles</button>
         <h1>BlackJAckPI de Elias et Brett</h1>
         <button onclick=redirection_jouer() id="Button">jouer</button>
-    </div>
-    
+    </header>
 
-    <h1>Qu'est ce que cette page web ?</h1>
+    <main>
+        <h2>Qu'est ce que cette page web ?</h2>
 
-    <p>Cette page web a pour but de tester le fonctionnement d'une API ainsi que notre niveau de programmation, 
-    et de vous apprendre (si vous ne savez pas) et vous faire jouer au <strong><cite>BlackJack</cite></strong>. Car corriger 
-    un devoir peut etre <cite>fun</cite> aussi !!!</p>
+        <p>Cette page web a pour but de tester le fonctionnement d'une API ainsi que notre niveau de programmation,
+            et de vous apprendre (si vous ne savez pas) et vous faire jouer au <strong><cite>BlackJack</cite></strong>.
+            Car corriger un devoir peut etre <cite>fun</cite> aussi !!!</p>
 
-    <h2>Si vous le souhaitez vous pouvez deja tirer des cartes ici</h2>
+        <h3>Si vous le souhaitez vous pouvez deja tirer des cartes ici</h3>
 
-    <div class="carte_a_tirer">
-        <h2 id="val">il vous suffit d'appuyer sur ce bouton</h2>
-        <button onclick="getOneCard('carte')" id="carte">tirer une carte</button>
-        <img src="https://deckofcardsapi.com/static/img/back.png" alt="dos de la carte" id="img"></img>
-    </div>
-    
+        <div class="carte_a_tirer">
+            <h3 id="val">il vous suffit d'appuyer sur ce bouton</h3>
+            <button onclick="getOneCard('carte')" id="carte">tirer une carte</button>
+            <img src="https://deckofcardsapi.com/static/img/back.png" alt="dos de la carte" id="img"></img>
+        </div>
 
-    <div class="bottom_page">
-        <button onclick=redirection_regles() id="Button">regles</button>
+    </main>
+    <footer class="bottom_page">
+        <button onclick=redirection_regles() id="Button">règles</button>
         <button onclick=redirection_jouer() id="Button">jouer</button>
-    </div>
+    </footer>
 </body>
+
 </html>
-
-

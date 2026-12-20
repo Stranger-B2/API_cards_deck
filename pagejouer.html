@@ -16,9 +16,9 @@
 
 <body>
     <header class="top_page">
-        <button onclick=redirection_menu() id="Button">menu</button>
+        <button onclick=RedirectionMenu()>menu</button>
         <h1>BlackJAckPI de Elias et Brett</h1>
-        <button onclick=redirection_regles() id="Button">règles</button>
+        <button onclick=RedirectionRegles()>règles</button>
     </header>
     <main>
         <h2>On se fait une partie de <cite><strong> BlackJack</strong></cite> !</h2>
@@ -28,9 +28,9 @@
         </p>
 
         <h2 id="resultat"></h2>
-        <button onclick="getCard('hand')" id="Draw">tirer</button>
-        <button onclick="endTurn()" id="Stay">rester</button>
-        <button onclick="replay()" id="Replay">jouer</button>
+        <button onclick="GetCard('hand')" id="draw">tirer</button>
+        <button onclick="EndTurn()" id="stay">rester</button>
+        <button onclick="Play()">jouer</button>
 
         <div id=handDiv>
             <h2 id="val"></h2>
@@ -46,8 +46,8 @@
     </main>
 
     <footer class="bottom_page">
-        <button onclick=redirection_regles() id="Button">règles</button>
-        <button onclick=redirection_menu() id="Button">menu</button>
+        <button onclick=RedirectionRegles()>règles</button>
+        <button onclick=RedirectionMenu()>menu</button>
     </footer>
 
 </body>

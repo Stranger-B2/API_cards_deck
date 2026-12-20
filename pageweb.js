@@ -3,22 +3,22 @@
 var deckData;
 
 //redirige vers la page règle
-function redirection_regles(){
+function RedirectionRegles(){
     window.location.href = 'pageregles.html';
 }
 
 //redirige vers la page jouer
-function redirection_jouer(){
+function RedirectionJouer(){
     window.location.href = 'pagejouer.html';
 }
 
 //redirige vers la page menu
-function redirection_menu(){
+function RedirectionMenu(){
     window.location.href = 'pagemenu.html';
 }
 
 //récupère un deck de 52 cartes, ce deck est réutiliser pour toute les fonctions de la pages, si il n'a plus de cartes, il mélanger et non suprimé
-async function getDeck() {
+async function GetDeck() {
     const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/new/shuffle');
         
     console.log("deckRequest :", await deckRequest);
@@ -26,7 +26,7 @@ async function getDeck() {
     console.log("deckData :", await deckData);
 }
 //mélange le deck avec toute les cartes tirées, les cartes ont un ordre aléatoire
-async function shuffleDeck() {
+async function ShuffleDeck() {
     const deckRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/shuffle');
     
     console.log("deckRequest :", await deckRequest);
@@ -34,7 +34,7 @@ async function shuffleDeck() {
     console.log("deckData :", await deckData);
 }
 //créer une balise li contenant tout les éléments nécéssaire à la représentation d'une carte
-async function ulSpace(nameElem) {
+async function UlSpace(nameElem) {
     const ul = document.getElementById(nameElem);
     const li = document.createElement("li");
     const indice = ul.querySelectorAll('li').length+1;
@@ -117,8 +117,8 @@ function Score(nameElem) {
 }
 //bloque les boutonspour continuer une partie de blackJack, et affiche un conseil sur les actions possible du joueur
 function BlockGame(state){
-    document.getElementById("Draw").disabled = state;    
-    document.getElementById("Stay").disabled = state;    
+    document.getElementById("draw").disabled = state;    
+    document.getElementById("stay").disabled = state;    
     if(state){
         document.getElementById("val").textContent = "pour commencer une nouvelle partie appuyer sur le bouton jouer";
     }else{
@@ -126,22 +126,22 @@ function BlockGame(state){
     }
 }
 //commence une partie de blackJack
-async function replay(){
+async function Play(){
     EmptyHand('hand');
     EmptyHand('house');
-    await shuffleDeck();
+    await ShuffleDeck();
     BlockGame(false);
     document.getElementById('resultat').textContent = "";
-    await getCard('hand');
-    await getCard('hand');
-    await getCard('house');
+    await GetCard('hand');
+    await GetCard('hand');
+    await GetCard('house');
     if (Score('hand') == 21){
         document.getElementById('resultat').textContent = "BlackJack";
         BlockGame(true);
     }
 }
 //affiche qui est le gagnant d'une partie de blackJack
-function result(player, house) {
+function Result(player, house) {
     const pHand = Score(player);
     const hHand = Score(house);
     document.getElementById('resultat').textContent = "failed";
@@ -164,38 +164,38 @@ function result(player, house) {
     document.getElementById('resultat').textContent = "Vous avez perdu";
 }
 //fait jouer le croupier et empêche le joueur de continuer à jouer
-async function endTurn() {
+async function EndTurn() {
     BlockGame(true);
-    await getCard('house');
+    await GetCard('house');
     if(Score('house')==21){
         document.getElementById('resultat').textContent = "BlackJack pour le croupier, Vous avez perdu";
         return;
     }
     for(var i = 0; (Score('house') < 17) && (i < 10);i++){
-        await getCard('house');
+        await GetCard('house');
     }
-    result('hand','house');
+    Result('hand','house');
 } 
 //pioche une carte et la met dans un ul
-async function getCard(nameElem) { 
+async function GetCard(nameElem) { 
     const cardRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/draw/?count=1');
     console.log("cardRequest :", await cardRequest);
     const cardData = await cardRequest.json();
     console.log("cardData :", await cardData);
-    ulSpace(nameElem)
+    UlSpace(nameElem)
     const indice = document.getElementById(nameElem).querySelectorAll('li').length;
     document.getElementById(nameElem + 'h2' + indice).textContent = cardData.cards[0].value + " " + cardData.cards[0].suit;
     document.getElementById(nameElem + 'img' + indice).src =        cardData.cards[0].image;
     document.getElementById(nameElem + 'img' + indice).alt =        cardData.cards[0].value + " " + cardData.cards[0].suit;
     var score = Score(nameElem);
     if (cardData.remaining == 0){
-        await shuffleDeck();
+        await ShuffleDeck();
     }
     if(nameElem == 'hand' && score > 21)
-        endTurn();
+        EndTurn();
 }
 //pioche une carte
-async function getOneCard() {
+async function GetOneCard() {
     const cardRequest = await fetch('https://deckofcardsapi.com/api/deck/'+deckData.deck_id+'/draw/?count=1');
     console.log("cardRequest :", await cardRequest);
     const cardData = await cardRequest.json();
@@ -205,7 +205,7 @@ async function getOneCard() {
     document.getElementById('img').alt =        cardData.cards[0].value + " " + cardData.cards[0].suit;
     console.log(cardData.remaining);
     if (cardData.remaining == 0){
-        shuffleDeck();
+        ShuffleDeck();
     }
 }//initialise le deck
-getDeck();
+GetDeck();

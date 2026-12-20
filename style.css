@@ -18,6 +18,10 @@ p{
     font-size: 1.2rem;
 }
 
+a{
+    color: lightblue;
+}
+
 button{
     width: 15%;
     line-height: 2.5;
